@@ -2,6 +2,7 @@ setwd("D:/archivos de Raúl/R/biocrust_2/biocrust_2")
 
 df <- read.csv("datos_biocrust.csv",
          sep=",",
+         dec=",",
          header = T,
          row.names = 1)
 
@@ -46,9 +47,9 @@ comm <- df[, con_vars]
 colSums(is.na(comm))          # should be 0
 summary(comm)                 # sanity check
 
-# gower matrix
+# dissmilarity matrix
 
-d_bc <- vegdist(comm, method = "gower")
+d_bc <- vegdist(comm, method = "bray")
 
 summary(d_bc)
 
